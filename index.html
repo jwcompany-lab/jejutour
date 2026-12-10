@@ -731,11 +731,19 @@
       box-shadow: 0 2px 8px rgba(10, 108, 131, 0.15);
     }
 
+    /* 약관 동의 그룹 */
+    .privacy-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
     .privacy-box {
       background: var(--bg-gray);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 28px;
+      padding: 16px 18px;
+      border: 1px solid #e6eaee;
     }
 
     .privacy-check-row {
@@ -747,29 +755,44 @@
 
     .checkbox-label {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
       cursor: pointer;
+      line-height: 1.4;
     }
 
     .checkbox-label input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+      flex-shrink: 0;
       accent-color: var(--jeju-ocean);
       cursor: pointer;
     }
 
+    .badge-req {
+      color: var(--cta-orange);
+      font-weight: 800;
+    }
+
+    .badge-opt {
+      color: var(--jeju-ocean);
+      font-weight: 800;
+    }
+
     .toggle-terms {
+      flex-shrink: 0;
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12.5px;
       text-decoration: underline;
       cursor: pointer;
       font-family: inherit;
+      padding: 2px 4px;
     }
 
     .terms-detail {
@@ -779,7 +802,7 @@
       border-top: 1px solid #dfe3e8;
       font-size: 12.5px;
       color: var(--text-sub);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .terms-detail.open {
@@ -1083,6 +1106,14 @@
         padding: 0 4px;
         letter-spacing: -0.3px;
       }
+
+      .privacy-box {
+        padding: 14px;
+      }
+
+      .checkbox-label {
+        font-size: 13.5px;
+      }
     }
   </style>
 </head>
@@ -1343,20 +1374,42 @@
               <input type="hidden" id="userContactTime" required />
             </div>
 
-            <div class="privacy-box">
-              <div class="privacy-check-row">
-                <label class="checkbox-label">
-                  <input type="checkbox" id="privacyAgree" required />
-                  <span>개인정보 수집 및 이용 동의 (필수)</span>
-                </label>
-                <button type="button" class="toggle-terms" id="toggleTermsBtn">내용보기</button>
+            <!-- 개인정보 동의 영역 (필수 + 선택) -->
+            <div class="privacy-group">
+              <!-- 필수 동의 -->
+              <div class="privacy-box">
+                <div class="privacy-check-row">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="privacyAgree" required />
+                    <span><span class="badge-req">[필수]</span> 개인정보 수집 및 이용 동의</span>
+                  </label>
+                  <button type="button" class="toggle-terms js-toggle-terms" data-target="termsDetail1">내용보기</button>
+                </div>
+                <div class="terms-detail" id="termsDetail1">
+                  • <strong>수집 및 이용 주체:</strong> 리앤컴퍼니<br />
+                  • <strong>수집 항목:</strong> 성함, 연락처, 거주지역, 연락 가능시간<br />
+                  • <strong>수집 및 이용 목적:</strong> 제주 2박 3일 실물 여행 바우처 이벤트 신청 접수, 수령 주소 확인 및 안내 해피콜 진행<br />
+                  • <strong>보유 및 이용 기간:</strong> 이벤트 종료 및 바우처 발송 안내 완료 후 즉시 파기 (단, 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관)<br />
+                  • 귀하는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으나, 미동의 시 이벤트 신청 및 바우처 지급이 제한됩니다.
+                </div>
               </div>
-              <div class="terms-detail" id="termsDetail">
-                • <strong>수집 및 이용 주체:</strong> 리앤컴퍼니<br />
-                • <strong>수집 항목:</strong> 성함, 연락처, 거주지역, 연락 가능시간<br />
-                • <strong>수집 및 이용 목적:</strong> 제주 2박 3일 실물 여행 바우처 이벤트 신청 접수, 수령 주소 확인 및 안내 해피콜 진행<br />
-                • <strong>보유 및 이용 기간:</strong> 이벤트 종료 및 바우처 발송 안내 완료 후 즉시 파기 (단, 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관)<br />
-                • 귀하는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으나, 미동의 시 이벤트 신청 및 바우처 지급이 제한됩니다.
+
+              <!-- 선택 동의 -->
+              <div class="privacy-box">
+                <div class="privacy-check-row">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="thirdPartyAgree" />
+                    <span><span class="badge-opt">[선택]</span> (주)글로벌금융판매 개인정보 제3자 제공 동의</span>
+                  </label>
+                  <button type="button" class="toggle-terms js-toggle-terms" data-target="termsDetail2">내용보기</button>
+                </div>
+                <div class="terms-detail" id="termsDetail2">
+                  • <strong>개인정보를 제공받는 자:</strong> <strong>(주)글로벌금융판매</strong><br />
+                  • <strong>제공받는 자의 개인정보 이용 목적:</strong> <strong>보험상품 안내 및 가입 권유, 보장분석 및 금융·보험 상담 서비스 제공 (전화·문자·카카오톡 안내 포함)</strong><br />
+                  • <strong>제공하는 개인정보의 항목:</strong> 성함, 연락처, 거주지역, 연락 가능시간<br />
+                  • <strong>제공받는 자의 개인정보 보유 및 이용 기간:</strong> <strong>동의일로부터 1년 또는 동의 철회 시까지</strong> (관계 법령에 따라 보존이 필요한 경우 해당 기간까지 보관)<br />
+                  • <strong>동의를 거부할 권리 및 불이익 안내:</strong> 귀하는 개인정보 제3자 제공에 대한 동의를 거부할 권리가 있습니다. 본 동의는 선택 사항이므로 거부하시더라도 <strong>제주 2박 3일 실물 여행 바우처 이벤트 참여 및 수령에는 어떠한 제한도 없습니다.</strong>
+                </div>
               </div>
             </div>
 
@@ -1483,12 +1536,14 @@
       });
     });
 
-    // 약관 내용 펼치기/접기
-    const toggleTermsBtn = document.getElementById('toggleTermsBtn');
-    const termsDetail = document.getElementById('termsDetail');
-    toggleTermsBtn.addEventListener('click', () => {
-      termsDetail.classList.toggle('open');
-      toggleTermsBtn.textContent = termsDetail.classList.contains('open') ? '접기' : '내용보기';
+    // 약관 내용 펼치기/접기 (필수·선택 개별 제어)
+    document.querySelectorAll('.js-toggle-terms').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetEl = document.getElementById(btn.dataset.target);
+        if (!targetEl) return;
+        targetEl.classList.toggle('open');
+        btn.textContent = targetEl.classList.contains('open') ? '접기' : '내용보기';
+      });
     });
 
     // 폼 제출 처리 (구글 시트 실시간 전송)
@@ -1503,6 +1558,7 @@
       const region = regionInput.value.trim();
       const contactTime = timeInput.value.trim();
       const privacy = document.getElementById('privacyAgree').checked;
+      const thirdParty = document.getElementById('thirdPartyAgree').checked;
 
       if (!name) {
         alert('성함을 입력해 주세요.');
@@ -1523,7 +1579,7 @@
         return;
       }
       if (!privacy) {
-        alert('개인정보 수집 및 이용에 동의해 주세요.');
+        alert('필수 개인정보 수집 및 이용에 동의해 주세요.');
         return;
       }
 
@@ -1531,7 +1587,7 @@
       submitBtn.textContent = '신청 접수 중입니다...';
 
       try {
-        const payload = { name, phone, region, contactTime, privacy };
+        const payload = { name, phone, region, contactTime, privacy, thirdParty };
         const response = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: {
