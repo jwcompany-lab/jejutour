@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>충청도 지역민 한정 | 제주 2박 3일 실물 여행 바우처 이벤트</title>
+  <title>충청권 제주 2박 3일 실속 여행 바우처 안내 | 리앤컴퍼니 × (주)히든마케팅컴퍼니</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <style>
@@ -177,9 +177,9 @@
     }
 
     .hero-title {
-      font-size: 42px;
+      font-size: 40px;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.28;
       letter-spacing: -1px;
       margin-bottom: 16px;
     }
@@ -189,17 +189,23 @@
     }
 
     .hero-sub {
-      font-size: 18px;
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 28px;
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 26px;
       font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .hero-sub strong {
+      color: var(--gold-light);
+      font-weight: 700;
     }
 
     .hero-specs {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 34px;
+      margin-bottom: 20px;
     }
 
     .hero-spec-item {
@@ -214,6 +220,19 @@
 
     .hero-spec-item span {
       color: var(--gold-light);
+    }
+
+    .hero-partner-meta {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .hero-partner-meta a {
+      color: #ffe07d;
+      font-weight: 700;
+      text-decoration: underline;
     }
 
     .btn-hero-cta {
@@ -402,7 +421,25 @@
       font-weight: 900;
     }
 
-    /* SEC 3: WHY */
+    .price-notice-strip {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #cce3ec;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--jeju-deep);
+      text-align: center;
+      line-height: 1.55;
+    }
+
+    .price-notice-strip strong {
+      color: #c93b08;
+      font-weight: 800;
+    }
+
+    /* SEC 3: 광고 주체 및 제공 서비스 안내 */
     .why-card {
       background: var(--white);
       border-radius: 24px;
@@ -410,16 +447,40 @@
       border: 1px solid var(--border-light);
       box-shadow: 0 8px 26px rgba(0, 0, 0, 0.04);
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.12fr 0.88fr;
       align-items: center;
       gap: 40px;
     }
 
     .why-text {
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--text-sub);
-      line-height: 1.7;
-      margin-bottom: 22px;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .why-text strong {
+      color: var(--jeju-deep);
+    }
+
+    .partner-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f4f9fb;
+      border: 1px solid #b8dce6;
+      color: var(--jeju-deep);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      transition: background-color 0.15s ease;
+    }
+
+    .partner-link-btn:hover {
+      background: #e3f3f8;
     }
 
     .trust-pills {
@@ -462,7 +523,7 @@
 
     .why-node strong {
       display: block;
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--jeju-ocean);
       margin-bottom: 4px;
@@ -615,10 +676,41 @@
       width: 100%;
       background-color: #f8f9fa;
       border-top: 1px solid var(--border-light);
-      padding: 40px 0 60px;
+      padding: 44px 0 60px;
       font-size: 13px;
       color: var(--text-muted);
       line-height: 1.65;
+    }
+
+    .footer-business-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .footer-biz-box {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 18px 20px;
+      color: var(--text-sub);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .footer-biz-box strong.biz-heading {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--jeju-deep);
+      margin-bottom: 6px;
+    }
+
+    .footer-biz-box a {
+      color: var(--jeju-ocean);
+      font-weight: 700;
+      text-decoration: underline;
     }
 
     .footer-title {
@@ -649,7 +741,7 @@
     }
 
     /* =================================================================
-       VIEW 2: 통합 신청 폼 화면 스타일
+       VIEW 2: 통합 신청 폼 화면 스타일 (기존 구조·동의 문구 그대로 유지)
        ================================================================= */
     #applyView {
       display: none;
@@ -978,16 +1070,21 @@
       }
 
       .hero-title {
-        font-size: 28px;
+        font-size: 27px;
       }
 
       .hero-sub {
-        font-size: 15.5px;
-        margin-bottom: 20px;
+        font-size: 14.5px;
+        margin-bottom: 16px;
       }
 
       .hero-specs {
         display: none;
+      }
+
+      .hero-partner-meta {
+        font-size: 12.5px;
+        margin-bottom: 20px;
       }
 
       .btn-hero-cta {
@@ -1048,17 +1145,22 @@
         border-radius: 14px;
       }
 
+      .price-notice-strip {
+        font-size: 12.5px;
+        padding: 12px 14px;
+      }
+
       .why-flow-box {
         padding: 16px 10px;
       }
 
       .why-node {
         padding: 12px 6px;
-        font-size: 11.5px;
+        font-size: 11px;
       }
 
       .why-node strong {
-        font-size: 13px;
+        font-size: 12px;
       }
 
       .step-card {
@@ -1096,6 +1198,10 @@
       .btn-cta-main {
         font-size: 17.5px;
         padding: 18px 20px;
+      }
+
+      .footer-business-grid {
+        grid-template-columns: 1fr;
       }
 
       .sticky-bar {
@@ -1180,9 +1286,9 @@
     <nav class="top-nav">
       <div class="container nav-inner">
         <div class="brand-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-          리앤컴퍼니 <span class="brand-tag">충청권 스페셜 프로모션</span>
+          리앤컴퍼니 <span class="brand-tag">제휴 여행 바우처 홍보</span>
         </div>
-        <button type="button" class="nav-cta js-open-apply">바우처 신청하기 ✈️</button>
+        <button type="button" class="nav-cta js-open-apply">이용 조건 · 신청하기 ✈️</button>
       </div>
     </nav>
 
@@ -1190,13 +1296,14 @@
     <header class="sec-hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="region-badge">📍 충청도 지역민 한정</div>
+          <div class="region-badge">📍 충청권 지역민 대상 제휴 특가</div>
           <h1 class="hero-title">
-            2인 제주 2박 3일 여행 바우처,<br />
-            <span class="highlight">선착순으로 챙겨가세요</span>
+            제주 2박 3일 실속 여행 바우처,<br />
+            <span class="highlight">제휴 패키지 조건 확인하기</span>
           </h1>
           <p class="hero-sub">
-            항공부터 숙박, 렌터카까지 한 번에 누리는 실물 여행 바우처 특별 지원 프로모션!
+            2인 왕복 항공권 · 2박 숙박 · 렌터카/투어 구성의 제휴 여행 바우처입니다.<br />
+            이용 시 <strong>본인부담금 149,000원</strong> 및 유류할증료·제세공과금이 적용됩니다.
           </p>
 
           <div class="hero-specs">
@@ -1206,13 +1313,18 @@
             <div class="hero-spec-item">📅 유효기간 <span>1년</span></div>
           </div>
 
+          <p class="hero-partner-meta">
+            광고·접수 대행: 리앤컴퍼니 | 바우처 주관:
+            <a href="https://www.hiddenmk.co.kr/" target="_blank" rel="noopener noreferrer">(주)히든마케팅컴퍼니</a>
+          </p>
+
           <button type="button" class="btn-hero-cta js-open-apply">
-            제주 2박 3일 바우처 신청하기 ✈️
+            바우처 이용 조건 · 신청하기 ✈️
           </button>
         </div>
 
         <div class="hero-visual">
-          <img src="./bebc81-5-backup.png" alt="충청도 지역민 한정 2인 제주 2박 3일 실물 여행 바우처" />
+          <img src="./bebc81-5-backup.png" alt="충청권 지역민 대상 2인 제주 2박 3일 실물 여행 바우처 안내" />
         </div>
       </div>
     </header>
@@ -1226,7 +1338,7 @@
             말뿐인 할인이 아닙니다.<br />
             알차게 채운 <span class="accent-coral">2박 3일 풀구성</span>
           </h2>
-          <p class="sec-desc">실물 여행 바우처 한 장으로 제주 여행의 핵심 혜택을 모두 지원합니다.</p>
+          <p class="sec-desc">(주)히든마케팅컴퍼니 실물 여행 바우처 한 장에 담긴 제주 2박 3일 패키지 핵심 구성입니다.</p>
         </div>
 
         <div class="benefit-grid">
@@ -1240,7 +1352,7 @@
             <span class="benefit-pill">BENEFIT 02</span>
             <span class="benefit-icon">🏨</span>
             <div class="benefit-name"><span class="accent-coral">2박</span> 숙박권</div>
-            <div class="benefit-detail">제휴 호텔 및 리조트<br />2박 숙박 지원</div>
+            <div class="benefit-detail">제휴 호텔 및 리조트<br />2박 숙박 제공</div>
           </div>
           <div class="benefit-card">
             <span class="benefit-pill">BENEFIT 03</span>
@@ -1259,23 +1371,31 @@
         <div class="validity-banner">
           📅 <span>유효기간 1년!</span> 원하는 일정에 맞춰 여유롭게 다녀오세요
         </div>
+
+        <div class="price-notice-strip">
+          💡 본 상품은 단순 무료 경품이 아닌 제휴 할인 바우처 패키지로, 이용 시 <strong>본인부담금 149,000원</strong> 및 유류할증료·제세공과금(주말·성수기·좌석 등급별 추가 요금 별도)이 발생합니다.
+        </div>
       </div>
     </section>
 
-    <!-- SEC 3: WHY -->
+    <!-- SEC 3: 광고 주체 및 제공 서비스 안내 -->
     <section class="section section-gray">
       <div class="container">
         <div class="sec-header">
-          <span class="sec-label">이벤트 취지</span>
-          <h2 class="sec-title">왜 제주도 여행 바우처를 지원해 드릴까요?</h2>
-          <p class="sec-desc">리앤컴퍼니와 제휴사가 함께하는 충청도 지역 감사 프로모션입니다.</p>
+          <span class="sec-label">광고 주체 및 서비스 안내</span>
+          <h2 class="sec-title">어디서 주관하고, 어떤 서비스를 안내하나요?</h2>
+          <p class="sec-desc">마케팅 대행사 리앤컴퍼니가 (주)히든마케팅컴퍼니의 충청권 바우처 홍보·상담 접수를 대행합니다.</p>
         </div>
 
         <div class="why-card">
           <div>
             <p class="why-text">
-              본 이벤트는 <strong>리앤컴퍼니</strong>와 제휴사의 충청권 지역 마케팅 프로모션의 일환으로 기획되었습니다. 간단한 이벤트 참여 설문에 응해주시는 충청도 지역민분들께 감사의 의미를 담아 <strong>제주 2인 2박 3일 실물 여행 바우처</strong>를 특별 지원해 드립니다.
+              본 페이지는 마케팅·광고 대행사 <strong>리앤컴퍼니</strong>가 충청권 지역민을 대상으로 바우처 주관사 <strong>(주)히든마케팅컴퍼니</strong>(hiddenmk.co.kr)의 <strong>제주 2인 2박 3일 실물 여행 바우처 패키지</strong>를 홍보하고 안내 접수를 대행하기 위해 제작되었습니다.<br />
+              신청 접수 후에는 담당자가 <strong>바우처 이용 조건(본인부담금 149,000원 및 이용 규정), 수령 절차, 예약 방법</strong>을 안내해 드리며, 실제 항공·숙박·렌터카 예약 및 여행 서비스는 바우처 규정에 따라 제휴처를 통해 진행됩니다.
             </p>
+            <a href="https://www.hiddenmk.co.kr/" target="_blank" rel="noopener noreferrer" class="partner-link-btn">
+              주관사 공식 홈페이지 확인하기 ((주)히든마케팅컴퍼니) ↗
+            </a>
             <div class="trust-pills">
               <div class="trust-pill">✔ 30초 간편 설문</div>
               <div class="trust-pill">✔ 실물 바우처 수령</div>
@@ -1285,18 +1405,18 @@
 
           <div class="why-flow-box">
             <div class="why-node">
-              <strong>리앤컴퍼니 × 제휴사</strong>
-              지역 홍보 프로모션
+              <strong>리앤컴퍼니</strong>
+              홍보 · 접수 대행
             </div>
             <div class="why-arrow">➔</div>
             <div class="why-node">
-              <strong>간편 설문 참여</strong>
-              충청도 지역민 대상
+              <strong>간편 신청</strong>
+              조건 · 예약 안내 요청
             </div>
             <div class="why-arrow">➔</div>
             <div class="why-node">
-              <strong>실물 바우처 지원</strong>
-              우편 배송 / 전달
+              <strong>히든마케팅컴퍼니</strong>
+              바우처 수령 · 예약
             </div>
           </div>
         </div>
@@ -1307,21 +1427,21 @@
     <section class="section">
       <div class="container">
         <div class="sec-header">
-          <span class="sec-label">수령 방법</span>
+          <span class="sec-label">안내 및 예약 절차</span>
           <h2 class="sec-title">복잡한 절차 없이, 딱 30초면 신청 완료!</h2>
-          <p class="sec-desc">설문 참여 완료 후 순차적으로 실물 바우처 배송 안내를 드립니다.</p>
+          <p class="sec-desc">신청 후 바우처 이용 조건과 실물 바우처 수령 절차를 순차적으로 안내해 드립니다.</p>
         </div>
 
         <div class="step-grid">
           <div class="step-card">
             <span class="step-num">STEP 01</span>
-            <h4>신청 버튼 눌러 간편 설문 작성</h4>
+            <h4>신청 버튼 눌러 간편 접수</h4>
             <p>신청 버튼을 눌러 연결되는 간편 신청 폼을 작성해 주세요.</p>
           </div>
           <div class="step-card">
             <span class="step-num">STEP 02</span>
-            <h4>안내 연락 및 주소지 확인</h4>
-            <p>신청 내역 확인 및 안내 전화를 통해 바우처 수령 주소를 확인합니다.</p>
+            <h4>이용 조건 안내 및 주소지 확인</h4>
+            <p>담당자가 바우처 이용 규정(본인부담금·추가 요금 등)과 수령 주소를 안내합니다.</p>
           </div>
           <div class="step-card">
             <span class="step-num">STEP 03</span>
@@ -1348,25 +1468,43 @@
     <!-- SEC 6: 최종 CTA -->
     <section class="sec-cta">
       <div class="container">
-        <h2 class="cta-box-title">지금 신청하고 제주 2박 3일 실물 바우처 받기</h2>
-        <p class="cta-box-sub">충청도 지역민이라면 누구나 30초 만에 신청 가능합니다.</p>
+        <h2 class="cta-box-title">지금 신청하고 제주 2박 3일 바우처 조건 안내받기</h2>
+        <p class="cta-box-sub">제휴 여행 바우처 이용 규정 및 실물 바우처 수령 절차를 안내해 드립니다.</p>
 
         <button type="button" class="btn-cta-main js-open-apply">
-          제주 2박 3일 바우처 신청하기 ✈️
+          바우처 이용 조건 · 신청하기 ✈️
         </button>
         <p class="cta-micro">버튼 클릭 시 이벤트 신청 화면으로 즉시 전환됩니다.</p>
       </div>
     </section>
 
-    <!-- FOOTER: 유의사항 -->
+    <!-- FOOTER: 사업자 정보 및 유의사항 -->
     <footer class="sec-footer">
       <div class="container">
-        <div class="footer-title">이벤트 및 실물 바우처 이용 유의사항</div>
+        <div class="footer-business-grid">
+          <div class="footer-biz-box">
+            <strong class="biz-heading">광고 · 홍보 대행 및 신청 접수</strong>
+            상호명: 리앤컴퍼니 | 대표: 김종욱<br />
+            사업자등록번호: 205-21-81471<br />
+            사업장 주소: 대전 서구 둔산서로 17 402호<br />
+            문의: 010-8626-9280
+          </div>
+          <div class="footer-biz-box">
+            <strong class="biz-heading">여행 바우처 주관 및 상품 제공</strong>
+            상호명: (주)히든마케팅컴퍼니 | 대표: 민형찬<br />
+            사업자등록번호: 119-86-41691<br />
+            통신판매신고번호: 제 2015-서울양천-0787<br />
+            주소: 서울특별시 양천구 공항대로 538 CDB빌딩 5층<br />
+            공식 홈페이지: <a href="https://www.hiddenmk.co.kr/" target="_blank" rel="noopener noreferrer">https://www.hiddenmk.co.kr/</a>
+          </div>
+        </div>
+
+        <div class="footer-title">실물 바우처 이용 유의사항</div>
         <ul class="footer-list">
-          <li>이벤트 주관사: 리앤컴퍼니 (충청도 지역민 대상 한정 프로모션)</li>
+          <li>본 광고는 리앤컴퍼니가 (주)히든마케팅컴퍼니의 충청권 바우처 홍보 및 안내 접수를 대행하는 프로모션입니다.</li>
           <li>본 실물 바우처의 유효기간은 발급일로부터 1년이며, 1인 1매(2인 기준) 신청 가능합니다.</li>
-          <li>바우처 이용 시 제휴 여행사 규정에 따른 유류할증료·제세공과금 및 일부 자기부담금(149,000원)이 발생하며, 주말·성수기 및 항공 좌석 등급에 따라 추가 요금이 발생할 수 있습니다.</li>
-          <li>세부 이용 규정, 수령 주소 확인 및 예약 절차는 안내 연락 및 배송되는 실물 바우처 안내장을 통해 상세히 확인하실 수 있습니다.</li>
+          <li>바우처 이용 시 주관사 및 제휴 여행사 규정에 따른 유류할증료·제세공과금 및 본인부담금(149,000원)이 발생하며, 주말·성수기 및 항공 좌석 등급에 따라 추가 요금이 발생할 수 있습니다.</li>
+          <li>세부 이용 규정, 수령 주소 확인 및 실제 예약 절차는 안내 연락과 배송되는 실물 바우처 안내장 및 공식 홈페이지(hiddenmk.co.kr)를 통해 상세히 확인하실 수 있습니다.</li>
         </ul>
       </div>
     </footer>
@@ -1374,13 +1512,13 @@
     <!-- 모바일 전용 하단 고정 플로팅 CTA -->
     <div class="sticky-bar">
       <button type="button" class="btn-sticky js-open-apply">
-        제주 2박 3일 바우처 신청하기 ✈️
+        바우처 이용 조건 · 신청하기 ✈️
       </button>
     </div>
   </div>
 
   <!-- =================================================================
-       VIEW 2: 통합 신청 폼 화면
+       VIEW 2: 통합 신청 폼 화면 (기존 필수·선택 동의 그대로 유지)
        ================================================================= -->
   <div id="applyView">
     <nav class="top-nav">
@@ -1392,7 +1530,7 @@
 
     <header class="form-hero">
       <div class="container">
-        <div class="form-badge">충청도 지역민 한정 프로모션</div>
+        <div class="form-badge">충청권 지역민 대상 제휴 특가</div>
         <h1 class="form-title">제주 2박 3일 실물 바우처 간편 수령 신청</h1>
         <p class="form-sub">아래 정보만 입력하시면 담당자 확인 후 안내 연락을 드립니다.</p>
       </div>
