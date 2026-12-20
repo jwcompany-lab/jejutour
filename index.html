@@ -177,15 +177,18 @@
     }
 
     .hero-title {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 800;
-      line-height: 1.28;
+      line-height: 1.32;
       letter-spacing: -1px;
       margin-bottom: 16px;
     }
 
     .hero-title .highlight {
       color: var(--gold-light);
+      font-size: 0.8em;
+      letter-spacing: -0.6px;
+      display: inline-block;
     }
 
     .hero-sub {
@@ -439,7 +442,7 @@
       font-weight: 800;
     }
 
-    /* SEC 3: 광고 주체 및 제공 서비스 안내 */
+    /* SEC 3: 광고 주체 및 제공 서비스 안내 (3행 구분 카드) */
     .why-card {
       background: var(--white);
       border-radius: 24px;
@@ -447,20 +450,46 @@
       border: 1px solid var(--border-light);
       box-shadow: 0 8px 26px rgba(0, 0, 0, 0.04);
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
       gap: 40px;
     }
 
-    .why-text {
-      font-size: 15.5px;
-      color: var(--text-sub);
-      line-height: 1.75;
-      margin-bottom: 18px;
+    .why-info-list {
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 20px;
     }
 
-    .why-text strong {
-      color: var(--jeju-deep);
+    .why-info-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 16px 0;
+    }
+
+    .why-info-row + .why-info-row {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .why-info-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--jeju-ocean);
+      line-height: 1.6;
+    }
+
+    .why-info-val {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    .why-info-val strong {
+      color: var(--text-navy);
+      font-weight: 800;
     }
 
     .partner-link-btn {
@@ -1070,7 +1099,12 @@
       }
 
       .hero-title {
-        font-size: 27px;
+        font-size: 26px;
+      }
+
+      .hero-title .highlight {
+        font-size: clamp(18.5px, 5vw, 23px);
+        letter-spacing: -0.7px;
       }
 
       .hero-sub {
@@ -1148,6 +1182,17 @@
       .price-notice-strip {
         font-size: 12.5px;
         padding: 12px 14px;
+      }
+
+      .why-info-row {
+        grid-template-columns: 64px 1fr;
+        gap: 12px;
+        padding: 14px 0;
+      }
+
+      .why-info-label,
+      .why-info-val {
+        font-size: 14px;
       }
 
       .why-flow-box {
@@ -1298,12 +1343,12 @@
         <div class="hero-copy">
           <div class="region-badge">📍 충청권 지역민 대상 제휴 특가</div>
           <h1 class="hero-title">
-            제주 2박 3일 실속 여행 바우처,<br />
-            <span class="highlight">제휴 패키지 조건 확인하기</span>
+            제주 2박 3일 여행 바우처 신청<br />
+            <span class="highlight">리앤컴퍼니 · (주)히든마케팅컴퍼니</span>
           </h1>
           <p class="hero-sub">
             2인 왕복 항공권 · 2박 숙박 · 렌터카/투어 구성의 제휴 여행 바우처입니다.<br />
-            이용 시 <strong>본인부담금 149,000원</strong> 및 유류할증료·제세공과금이 적용됩니다.
+            이용 시 <strong>1인당 본인부담금 149,000원</strong> 및 유류할증료·제세공과금이 적용됩니다.
           </p>
 
           <div class="hero-specs">
@@ -1373,7 +1418,7 @@
         </div>
 
         <div class="price-notice-strip">
-          💡 본 상품은 단순 무료 경품이 아닌 제휴 할인 바우처 패키지로, 이용 시 <strong>본인부담금 149,000원</strong> 및 유류할증료·제세공과금(주말·성수기·좌석 등급별 추가 요금 별도)이 발생합니다.
+          💡 본 상품은 단순 무료 경품이 아닌 제휴 할인 바우처 패키지로, 이용 시 <strong>1인당 본인부담금 149,000원</strong> 및 유류할증료·제세공과금(주말·성수기·좌석 등급별 추가 요금 별도)이 발생합니다.
         </div>
       </div>
     </section>
@@ -1389,10 +1434,21 @@
 
         <div class="why-card">
           <div>
-            <p class="why-text">
-              본 페이지는 마케팅·광고 대행사 <strong>리앤컴퍼니</strong>가 충청권 지역민을 대상으로 바우처 주관사 <strong>(주)히든마케팅컴퍼니</strong>(hiddenmk.co.kr)의 <strong>제주 2인 2박 3일 실물 여행 바우처 패키지</strong>를 홍보하고 안내 접수를 대행하기 위해 제작되었습니다.<br />
-              신청 접수 후에는 담당자가 <strong>바우처 이용 조건(본인부담금 149,000원 및 이용 규정), 수령 절차, 예약 방법</strong>을 안내해 드리며, 실제 항공·숙박·렌터카 예약 및 여행 서비스는 바우처 규정에 따라 제휴처를 통해 진행됩니다.
-            </p>
+            <div class="why-info-list">
+              <div class="why-info-row">
+                <div class="why-info-label">광고 주체</div>
+                <div class="why-info-val">광고대행사 <strong>리앤컴퍼니</strong>가 <strong>(주)히든마케팅컴퍼니</strong>의 제주 2박 3일 여행 바우처를 홍보합니다.</div>
+              </div>
+              <div class="why-info-row">
+                <div class="why-info-label">이용 비용</div>
+                <div class="why-info-val">무료 사은품이 아니며, <strong>1인당 본인부담금 149,000원</strong>과 유류할증료·제세공과금 등이 발생합니다.</div>
+              </div>
+              <div class="why-info-row">
+                <div class="why-info-label">신청 후</div>
+                <div class="why-info-val">담당자가 바우처 <strong>이용 조건과 예약 방법</strong>을 안내해 드립니다.</div>
+              </div>
+            </div>
+
             <a href="https://www.hiddenmk.co.kr/" target="_blank" rel="noopener noreferrer" class="partner-link-btn">
               주관사 공식 홈페이지 확인하기 ((주)히든마케팅컴퍼니) ↗
             </a>
@@ -1484,10 +1540,9 @@
         <div class="footer-business-grid">
           <div class="footer-biz-box">
             <strong class="biz-heading">광고 · 홍보 대행 및 신청 접수</strong>
-            상호명: 리앤컴퍼니 | 대표: 김종욱<br />
+            상호명: 리앤컴퍼니<br />
             사업자등록번호: 205-21-81471<br />
-            사업장 주소: 대전 서구 둔산서로 17 402호<br />
-            문의: 010-8626-9280
+            사업장 주소: 대전 서구 둔산서로 17 402호
           </div>
           <div class="footer-biz-box">
             <strong class="biz-heading">여행 바우처 주관 및 상품 제공</strong>
@@ -1503,7 +1558,7 @@
         <ul class="footer-list">
           <li>본 광고는 리앤컴퍼니가 (주)히든마케팅컴퍼니의 충청권 바우처 홍보 및 안내 접수를 대행하는 프로모션입니다.</li>
           <li>본 실물 바우처의 유효기간은 발급일로부터 1년이며, 1인 1매(2인 기준) 신청 가능합니다.</li>
-          <li>바우처 이용 시 주관사 및 제휴 여행사 규정에 따른 유류할증료·제세공과금 및 본인부담금(149,000원)이 발생하며, 주말·성수기 및 항공 좌석 등급에 따라 추가 요금이 발생할 수 있습니다.</li>
+          <li>바우처 이용 시 주관사 및 제휴 여행사 규정에 따른 유류할증료·제세공과금 및 1인당 본인부담금(149,000원)이 발생하며, 주말·성수기 및 항공 좌석 등급에 따라 추가 요금이 발생할 수 있습니다.</li>
           <li>세부 이용 규정, 수령 주소 확인 및 실제 예약 절차는 안내 연락과 배송되는 실물 바우처 안내장 및 공식 홈페이지(hiddenmk.co.kr)를 통해 상세히 확인하실 수 있습니다.</li>
         </ul>
       </div>
