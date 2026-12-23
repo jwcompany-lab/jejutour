@@ -6,6 +6,22 @@
   <title>충청권 제주 2박 3일 실속 여행 바우처 안내 | 리앤컴퍼니 × (주)히든마케팅컴퍼니</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '3036620333382404');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+
   <style>
     :root {
       --jeju-deep: #073b4c;
@@ -1322,6 +1338,11 @@
   </style>
 </head>
 <body class="is-landing">
+  <!-- Meta Pixel noscript Fallback -->
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=3036620333382404&ev=PageView&noscript=1"
+    alt="" /></noscript>
+  <!-- End Meta Pixel noscript Fallback -->
 
   <!-- =================================================================
        VIEW 1: 메인 랜딩페이지
@@ -1799,7 +1820,7 @@
       });
     });
 
-    // 폼 제출 처리 (구글 시트 실시간 전송)
+    // 폼 제출 처리 (구글 시트 실시간 전송 + 메타 픽셀 Lead 전환 이벤트)
     const form = document.getElementById('voucherForm');
     const submitBtn = document.getElementById('submitBtn');
 
@@ -1851,6 +1872,11 @@
 
         const resData = await response.json();
         if (resData.result === 'success') {
+          if (typeof fbq === 'function') {
+            fbq('track', 'Lead', {
+              content_name: '제주 2박 3일 실물 여행 바우처 신청'
+            });
+          }
           formContainer.style.display = 'none';
           completeContainer.style.display = 'block';
           window.scrollTo(0, 0);
