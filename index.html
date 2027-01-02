@@ -1463,6 +1463,17 @@
             </div>
 
             <div class="field-group">
+              <label class="field-label">바우처 수령지역<span class="req">*</span></label>
+              <div class="region-grid" id="pickupGroup">
+                <button type="button" class="select-btn pickup-btn" data-value="대전">대전</button>
+                <button type="button" class="select-btn pickup-btn" data-value="천안">천안</button>
+                <button type="button" class="select-btn pickup-btn" data-value="청주">청주</button>
+                <button type="button" class="select-btn pickup-btn" data-value="충주">충주</button>
+              </div>
+              <input type="hidden" id="userPickupRegion" required />
+            </div>
+
+            <div class="field-group">
               <label class="field-label">연락 가능시간<span class="req">*</span></label>
               <div class="time-grid" id="timeGroup">
                 <button type="button" class="select-btn time-btn" data-value="오전(9시~12시)">오전(9시~12시)</button>
@@ -1497,7 +1508,7 @@
                 </div>
                 <div class="terms-detail" id="termsDetail1">
                   • <strong>수집 및 이용 주체:</strong> 리앤컴퍼니<br />
-                  • <strong>수집 항목:</strong> 성함, 연락처, 거주지역, 연락 가능시간<br />
+                  • <strong>수집 항목:</strong> 성함, 연락처, 거주지역, 바우처 수령지역, 연락 가능시간<br />
                   • <strong>수집 및 이용 목적:</strong> 제주 2박 3일 실물 여행 바우처 이벤트 신청 접수, 수령 거점·예약 확인 및 안내 연락 진행<br />
                   ④ <strong>보유 및 이용 기간:</strong> 이벤트 종료 및 바우처 수령 안내 완료 후 즉시 파기 (단, 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관)<br />
                   • 귀하는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으나, 미동의 시 이벤트 신청 및 바우처 지급이 제한됩니다.
@@ -1517,7 +1528,7 @@
                   생애주기에 따라 달라지는 위험에 맞춰, 지금 보유한 보장자산이 중복되거나 부족하지 않은지 비교·분석해 드리는 무료 서비스입니다. (주)글로벌금융판매 새길지사가 보장분석과 보험상담을 위해 연락드리며, 상담 중 보험 가입을 권유할 수 있습니다.<br />
                   ① <strong>제공받는 자:</strong> (주)글로벌금융판매 새길지사 (보험대리점)<br />
                   ② <strong>이용 목적:</strong> 무료 보장분석 상담 안내 및 일정 조율 (상담 과정에서 보험 가입 권유가 있을 수 있습니다)<br />
-                  ③ <strong>제공 항목:</strong> 성함, 연락처, 거주지역, 연락 가능시간<br />
+                  ③ <strong>제공 항목:</strong> 성함, 연락처, 거주지역, 바우처 수령지역, 연락 가능시간<br />
                   ④ <strong>보유 및 이용 기간:</strong> 상담 완료 후 3개월 이내 파기<br />
                   ⑤ <strong>거부 권리:</strong> 귀하는 동의를 거부할 권리가 있으며, 거부하시더라도 <strong>바우처 신청 및 수령에는 어떠한 제한도 없습니다.</strong>
                 </div>
@@ -1593,8 +1604,10 @@
         if (completeContainer.style.display === 'block') {
           document.getElementById('voucherForm').reset();
           document.querySelectorAll('.region-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.pickup-btn').forEach((b) => b.classList.remove('active'));
           document.querySelectorAll('.time-btn').forEach((b) => b.classList.remove('active'));
           document.getElementById('userRegion').value = '';
+          document.getElementById('userPickupRegion').value = '';
           document.getElementById('userContactTime').value = '';
           submitBtn.disabled = false;
           submitBtn.textContent = '실물 바우처 신청 완료하기 ✈️';
@@ -1649,6 +1662,17 @@
       });
     });
 
+    // 바우처 수령지역 원터치 버튼 선택
+    const pickupBtns = document.querySelectorAll('.pickup-btn');
+    const pickupInput = document.getElementById('userPickupRegion');
+    pickupBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pickupBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        pickupInput.value = btn.dataset.value;
+      });
+    });
+
     // 연락 가능시간 원터치 버튼 선택
     const timeBtns = document.querySelectorAll('.time-btn');
     const timeInput = document.getElementById('userContactTime');
@@ -1680,6 +1704,7 @@
       const name = document.getElementById('userName').value.trim();
       const phone = phoneInput.value.trim();
       const region = regionInput.value.trim();
+      const pickupRegion = pickupInput.value.trim();
       const contactTime = timeInput.value.trim();
       const privacy = document.getElementById('privacyAgree').checked;
       const conditionAgree = document.getElementById('conditionAgree').checked;
@@ -1700,6 +1725,10 @@
         alert('거주지역을 선택해 주세요.');
         return;
       }
+      if (!pickupRegion) {
+        alert('바우처 수령지역을 선택해 주세요.');
+        return;
+      }
       if (!contactTime) {
         alert('연락 가능시간을 선택해 주세요.');
         return;
@@ -1717,7 +1746,7 @@
       submitBtn.textContent = '신청 접수 중입니다...';
 
       try {
-        const payload = { name, phone, region, contactTime, privacy, thirdParty, conditionAgree, consultAgree: thirdParty };
+        const payload = { name, phone, region, pickupRegion, contactTime, privacy, thirdParty, conditionAgree, consultAgree: thirdParty };
         const response = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: {
