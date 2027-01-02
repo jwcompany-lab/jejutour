@@ -1745,7 +1745,15 @@
       submitBtn.textContent = '신청 접수 중입니다...';
 
       try {
-        const payload = { name, phone, region, pickupRegion, contactTime, privacy, thirdParty, conditionAgree, consultAgree: thirdParty };
+        const qs = new URLSearchParams(window.location.search);
+        const payload = {
+          name, phone, region, pickupRegion, contactTime, privacy, thirdParty, conditionAgree,
+          consultAgree: thirdParty,
+          utm_source: qs.get('utm_source') || '',
+          utm_medium: qs.get('utm_medium') || '',
+          utm_campaign: qs.get('utm_campaign') || '',
+          utm_content: qs.get('utm_content') || ''
+        };
         const response = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: {
